@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hello Tasks Spring</title>
+    <style>
+        .done { text-decoration: line-through; color: gray; }
+        section { border: 1px solid #ccc; margin: 10px; padding: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Hello Tasks Spring</h1>
+    <div th:each="list : ${lists}">
+        <section>
+            <h2 th:text="${list.title}">Listen-Titel</h2>
+            <ul>
+                <li th:each="task : ${list.tasks}" th:classappend="${task.isDone} ? 'done' : ''">
+                    <span th:text="${task.description}">Task Info</span>
+                </li>
+            </ul>
+        </section>
+    </div>
+
+</body>
+</html>
